@@ -1,10 +1,18 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Clock3, Database, Grid2X2, Info, List, LockKeyhole, Moon, PanelLeftClose, PanelLeftOpen, Search, ShieldCheck, Star, Sun, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Bookmark, Clock3, Database, Grid2X2, History, Info, List, LockKeyhole, MessageSquare, Moon, PanelLeftClose, PanelLeftOpen, Search, ShieldCheck, SlidersHorizontal, Star, Sun, Unplug, X } from 'lucide-react'
 import { categories, featuredIds, registry, type Tool, type ToolId } from './registry'
 
 const ToolPage = lazy(registry[0].component)
-const version = '0.1.0'
+const version = '0.1.1'
 const searchShortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'
+const benefits = [
+  { title: 'No repetitive prompting', description: 'Open a dedicated utility without restating the requirements.', icon: MessageSquare },
+  { title: 'No cluttered conversations', description: 'Find the right tool without searching old chats.', icon: History },
+  { title: 'Consistent results', description: 'Get the same output from the same inputs and settings.', icon: SlidersHorizontal },
+  { title: 'Privacy by design', description: 'Files, schemas and datasets stay in your browser.', icon: ShieldCheck },
+  { title: 'Always accessible', description: 'Bookmark DataKit and open it on any computer with a supported browser.', icon: Bookmark },
+  { title: 'No AI dependency', description: 'Supported tasks run without API keys, subscriptions, token limits or model variability.', icon: Unplug },
+]
 const readRoute = () => window.location.hash.slice(1) || '/'
 const routeTo = (path: string) => { window.location.hash = path }
 function usePreference<T,>(key: string, initial: T) {
@@ -126,6 +134,18 @@ export default function App() {
             </div>
             {shown.length ? <div className={'tool-grid' + (list ? ' list-view' : '')}>{shown.map(tool => card(tool))}</div> : <div className="empty-directory"><Search size={24}/><h3>{query ? 'No tools match your filter' : favoritesView ? 'No favourites yet' : recentView ? 'No recently used tools' : 'This category is planned'}</h3><a href="#/">Browse all tools <ArrowRight size={15}/></a></div>}
           </section>
+          {home && !query && <section className="why-datakit" aria-labelledby="why-datakit-title">
+            <header>
+              <h2 id="why-datakit-title">Less prompting. More engineering.</h2>
+              <p>AI assistants are useful when a task needs exploration. For repeatable work, DataKit gives you dedicated tools for counting, mapping, validating and transforming data. Choose a tool, provide your input and get structured results without writing a prompt.</p>
+            </header>
+            <ul className="benefits">
+              {benefits.map(({ title, description, icon: Icon }) => <li key={title}>
+                <Icon aria-hidden="true" size={16}/>
+                <div><h3>{title}</h3><p>{description}</p></div>
+              </li>)}
+            </ul>
+          </section>}
           <footer className="main-footer"><span>DataKit <span>·</span> v{version}</span><a href="#/privacy">About & privacy <ArrowUpRight size={13}/></a></footer>
         </>}
       </main>
